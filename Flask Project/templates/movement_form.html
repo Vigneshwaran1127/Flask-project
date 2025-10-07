@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ action }} Movement</h2>
+<form method="post">
+  <div class="mb-3">
+    <label class="form-label">Movement ID</label>
+    <input class="form-control" name="movement_id" value="{{ movement.movement_id if movement else '' }}">
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Timestamp (optional, ISO format)</label>
+    <input class="form-control" name="timestamp" placeholder="YYYY-MM-DDTHH:MM:SS">
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Product</label>
+    <select class="form-select" name="product_id">
+      <option value="">-- select product --</option>
+      {% for p in products %}
+        <option value="{{ p.product_id }}">{{ p.product_id }} - {{ p.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">From Location (leave blank if incoming)</label>
+    <select class="form-select" name="from_location">
+      <option value="">-- none --</option>
+      {% for l in locations %}
+        <option value="{{ l.location_id }}">{{ l.location_id }} - {{ l.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">To Location (leave blank if outgoing)</label>
+    <select class="form-select" name="to_location">
+      <option value="">-- none --</option>
+      {% for l in locations %}
+        <option value="{{ l.location_id }}">{{ l.location_id }} - {{ l.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Quantity</label>
+    <input class="form-control" name="qty" value="{{ movement.qty if movement else '' }}">
+  </div>
+
+  <button class="btn btn-primary">{{ action }}</button>
+  <a class="btn btn-secondary" href="{{ url_for('movements') }}">Cancel</a>
+</form>
+{% endblock %}
